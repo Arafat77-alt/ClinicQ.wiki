@@ -1,0 +1,132 @@
+# Acceptance Test Log
+
+**Purpose:** evidence that each implemented user story meets its SRS confirmation criteria (Given / When /
+Then), checked by a team member who did **not** build it. Sections 11 (Unit Testing) and 12 (Individual
+Contributions) use this page as evidence.
+
+## Rules for testers
+
+1. Test on a **fresh clone of `main`** with fresh data:
+   `docker compose down -v`, then `docker compose up -d --build`, `migrate`, `createsuperuser`.
+2. Use made-up people and numbers only (for example `+8801712345678`).
+3. Follow the criterion exactly as written. Record **only what actually happened**.
+4. Fill in **Date**, **Result** (`Pass` or `Fail`) and **Notes**. For a failure, describe what you saw and
+   add a row to [Bugs found](#bugs-found).
+5. Record the commit you tested. Run `git log -1 --format=%h` and write it in the header of your table.
+
+Cross-testing assignment (24 November 2026):
+
+| Tester | Tests the work of | Features |
+|---|---|---|
+| Arafat (A) | Fahim (C) | Printed schedule, walk-in registration, emergency flag, remove/return queue entry, visit notes |
+| Munim (B) | Arafat (A) | Patient registration and OTP login, online booking, cancellation (>2 h allowed, <2 h blocked), doctor leave, slot rules |
+| Fahim (C) | Ishmam (D) | Doctor profiles, 360px mobile layout, complete/skip consultation, patient live queue status |
+| Ishmam (D) | Munim (B) | Reception check-in, doctor live queue, call next patient, booking and leave notifications |
+
+---
+
+## A. Arafat tests Fahim's features
+
+Commit tested: `_______`
+
+| ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
+|---|---|---|---|---|---|
+| AT-A01 | SYS-04 | Given a day with appointments for several doctors, when the receptionist clicks **Print today's schedule** and then **Print**, then the print preview shows one page per doctor with time, name, phone and status. | | | |
+| AT-A02 | SYS-04 | Given a doctor with no appointments today, when the schedule is printed, then that doctor still gets a page saying "No appointments for this doctor today." | | | |
+| AT-A03 | SYS-04 | Given a doctor, patient or admin is logged in, when they open `/reports/schedule/print/`, then access is refused. | | | |
+| AT-A04 | QUE-03 | Given a walk-in with name, phone and age, when the receptionist chooses a doctor, then the patient is created (or found) and gets the next token in that doctor's queue (first one of the day: `D1-001`). | | | |
+| AT-A05 | QUE-03 | Given a phone number that already belongs to a patient, when a walk-in is registered with it, then the existing patient is reused (no duplicate record) and a message says so. | | | |
+| AT-A06 | QUE-03 | Given two walk-ins for the same doctor and one for another doctor, then tokens are `D1-001`, `D1-002` and `D2-001` (BR-14). | | | |
+| AT-A07 | QUE-09 | Given a patient is waiting, when the receptionist flags **Emergency** and enters a reason, then the patient becomes first in the queue, the doctor sees an alert, and the name, time and reason are recorded. | | | |
+| AT-A08 | QUE-09 | Given two emergencies, then they are ordered by the time they were flagged (BR-09). An empty reason is refused with a plain message. | | | |
+| AT-A09 | QUE-10 | Given a patient is waiting, when the receptionist removes them with the reason "Left clinic", then the entry is removed, the others' positions update and the reason is stored. | | | |
+| AT-A10 | QUE-10 | Given a patient has been skipped twice, when the receptionist opens **Today's queues**, then the patient is marked "Reception to decide" and can be returned to the queue or removed. | | | |
+| AT-A11 | VIS-01 | Given a patient is in consultation, when the doctor saves notes (complaint, findings, diagnosis, advice), then they are stored against that visit with the time and the doctor's name. | | | |
+| AT-A12 | VIS-01 / PRIV-05 | Given saved notes, when a receptionist, the admin, or a doctor who does not have the patient in their queue opens the notes, then access is refused. | | | |
+
+## B. Munim tests Arafat's features
+
+Commit tested: `_______`
+
+| ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
+|---|---|---|---|---|---|
+| AT-B01 | AUTH-01 | Given a valid Bangladeshi mobile number, when the correct OTP is entered within 5 minutes, then the account is created and the patient is logged in. | | | |
+| AT-B02 | AUTH-01 / SEC-04 | Given a wrong OTP is entered 3 times, when the patient tries again, then registration is blocked for 15 minutes with a clear message. | | | |
+| AT-B03 | AUTH-02 | Given a registered patient, when the correct OTP is entered, then the patient reaches the dashboard. | | | |
+| AT-B04 | AUTH-02 / SEC-05 | Given the patient has been inactive for 30 minutes, when they click anything, then they must log in again. | | | |
+| AT-B05 | BKG-02 | Given a doctor has availability, when the patient opens the doctor's page, then free slots within the booking window are shown (Dhaka time); taken, blocked and past slots cannot be selected. | | | |
+| AT-B06 | BKG-03 | Given a free slot, when the patient confirms, then an appointment with status "Booked" and a reference number is created and shown. | | | |
+| AT-B07 | BKG-05 | Given an appointment more than 2 hours away, when the patient cancels and confirms, then the status becomes "Cancelled", the slot is free and a confirmation is given. | | | |
+| AT-B08 | BKG-05 | Given an appointment less than 2 hours away, when the patient tries to cancel, then the system blocks it and says to call reception. | | | |
+| AT-B09 | SCH-02 | Given Monday 17:00–21:00 with 15-minute slots, when the doctor saves, then 16 slots are offered for every Monday. | | | |
+| AT-B10 | SCH-03 | Given the doctor marks days as leave, when saved, then no slots are offered for those days, existing appointments become "Needs Rescheduling" and the affected patients are notified. | | | |
+
+## C. Fahim tests Ishmam's features
+
+Commit tested: `_______`
+
+| ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
+|---|---|---|---|---|---|
+| AT-C01 | SCH-01 | Given the admin fills in all required fields on the doctor profile page, when saved, then the doctor appears in patient search with specialty and room. | | | |
+| AT-C02 | SCH-01 | Given a doctor has future appointments, when the admin tries to delete the doctor, then the system offers to deactivate instead, and a deactivated doctor disappears from search. | | | |
+| AT-C03 | SCH-01 | Given a doctor code that is already used, when the admin saves, then a plain-words message explains the problem. | | | |
+| AT-C04 | SYS-02 | Given a phone screen 360px wide (Chrome DevTools), when a patient registers and books, then nothing needs sideways scrolling and every button is at least 44 × 44 px. | | | |
+| AT-C05 | SYS-02 | Given 360px width, when each page is opened (login, staff accounts, availability, find a doctor, free times, reception booking, today's queues, live status), then no page scrolls sideways. | | | |
+| AT-C06 | QUE-08 | Given a patient is in consultation, when the doctor clicks **Complete**, then the status becomes "Completed" and the duration is recorded. | | | |
+| AT-C07 | QUE-08 | Given a called patient does not respond, when the doctor clicks **Skip**, then the patient returns to waiting behind current waiters. | | | |
+| AT-C08 | QUE-08 / BR-10 | Given a patient was skipped twice, then the doctor can no longer skip them and the patient shows as "Reception to decide". | | | |
+| AT-C09 | QUE-04 | Given a checked-in patient is 3rd in line, when someone ahead is called, then their position changes to 2nd within 5 seconds and the estimate updates. | | | |
+| AT-C10 | QUE-04 / BR-12 | Given an estimate is shown, when the patient reads it, then it is a range (for example "about 20–30 min"), not an exact time. | | | |
+
+## D. Ishmam tests Munim's features
+
+Commit tested: `_______`
+
+| ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
+|---|---|---|---|---|---|
+| AT-D01 | QUE-01 | Given an appointment today and arrival within the check-in window, when the receptionist checks the patient in, then the status becomes "Checked-In", a token is issued and the patient enters the queue. | | | |
+| AT-D02 | QUE-01 / BR-05 | Given the patient arrives after the 15-minute grace period but before the no-show limit, when checked in, then they join from their check-in time, are not a no-show, and the receptionist is told why. | | | |
+| AT-D03 | QUE-01 | Given the patient arrives after the no-show limit (slot + 60 min), when the receptionist tries to check in, then they are offered to register a walk-in instead. | | | |
+| AT-D04 | QUE-06 | Given patients are waiting, when the doctor opens their queue, then they are ordered by the queue rule, emergencies are highlighted and the list updates without refreshing. | | | |
+| AT-D05 | QUE-07 | Given the queue is not empty and nobody is in consultation, when the doctor clicks **Call next**, then the first patient becomes "In Consultation" and the patient's live screen shows it within 5 seconds. | | | |
+| AT-D06 | QUE-07 / BR-11 | Given a patient is already in consultation, when the doctor clicks **Call next**, then the system asks to complete the current one first. | | | |
+| AT-D07 | NOT-01 | Given a patient books an appointment, when it is saved, then a message (SMS, email or in-app) with doctor, date, time and reference number is created within 1 minute. | | | |
+| AT-D08 | NOT-03 | Given a doctor's leave affects an appointment, when the leave is saved, then the patient is notified within 1 minute with a link to the appointment. | | | |
+
+## E. Full end-to-end demo path (Munim)
+
+Run once on fresh seeded data, in this order. Record the result of each step.
+
+| Step | Action | Date | Result | Notes |
+|---|---|---|---|---|
+| E1 | Admin creates staff (receptionist, doctor) and a doctor profile | | | |
+| E2 | Doctor sets weekly hours | | | |
+| E3 | Patient registers with OTP and books a slot | | | |
+| E4 | Receptionist books a phone appointment and registers a walk-in | | | |
+| E5 | Receptionist checks in a patient and flags an emergency | | | |
+| E6 | Doctor calls next, saves visit notes and completes the visit | | | |
+| E7 | Patient views live queue position | | | |
+| E8 | Doctor sets leave; affected appointments become "Needs Rescheduling" | | | |
+| E9 | Cancel works more than 2 hours ahead and is blocked less than 2 hours ahead | | | |
+| E10 | Receptionist prints the daily schedule | | | |
+| E11 | All screens checked at 360px width | | | |
+
+## Bugs found
+
+| Bug | Found in | Description (what happened vs. what should happen) | Severity | Reported to | Fixed in (PR / commit) | Re-tested |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+*Severity: High = blocks a Must story or the demo; Medium = wrong result with a workaround; Low = cosmetic.*
+
+## Summary
+
+| Tester | Tests run | Passed | Failed | Bugs fixed and re-tested |
+|---|---|---|---|---|
+| Arafat (A) | | | | |
+| Munim (B) | | | | |
+| Fahim (C) | | | | |
+| Ishmam (D) | | | | |
+
+---
+[← Back to Home](Home)
