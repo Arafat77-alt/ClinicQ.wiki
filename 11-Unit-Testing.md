@@ -41,7 +41,8 @@ docker compose run --rm \
 > **Coverage Screenshot (`MAIN-02`):**
 > *(The screenshot of `coverage report -m` showing **96% TOTAL** coverage here)*
 > `
-<img width="341" height="323" alt="Screenshot 2026-11-26 193529" src="https://github.com/user-attachments/assets/60f7b535-3867-4a10-b65a-d1082de6f33b" />
+<img width="361" height="221" alt="Screenshot 2026-11-26 193509" src="https://github.com/user-attachments/assets/f6dea223-401a-4ed0-9591-4e2ff7756aea" />
+
 <img width="341" height="323" alt="Screenshot 2026-11-26 193529" src="https://github.com/user-attachments/assets/79185585-52bf-492c-a2f2-18f43691d87e" />
 
 (images/unit-test-coverage.png)`
