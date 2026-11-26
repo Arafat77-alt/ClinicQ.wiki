@@ -222,7 +222,7 @@ During Sprint 1, concurrent work on staff authentication and patient guardian ru
 * **Cause:** While `feature/AUTH-00-guardian-rules` added guardian-dependent patient constraints (`BR-01`) to `accounts/models.py` and `accounts/tests.py`, `origin/main` merged staff account provisioning and login lockout fields (`PR #7` / `PR #9`) into the exact same files.
 * **Resolution:**
   1. Merged `origin/main` into `feature/AUTH-00-guardian-rules` locally.
-  2. Reconciled both `User` staff-security fields (`must_change_password`, `failed_login_count`, `locked_until`) and `Patient` guardian/dependent constraints in `accounts/models.py`, aligned migration numbering (`0007_alter_patient_guardian_and_more.py`), and preserved both test suites in `accounts/tests.py`.
+  2. Reconciled both `User` staff-security fields (`must_change_password`, `failed_login_count`, `locked_until`) and `Patient` guardian/dependent constraints in `accounts/models.py`, aligned migration numbering (`0007_alter_patient_guardian_and_more.py`) and preserved both test suites in `accounts/tests.py`.
   3. Verified formatting with `ruff check .` and ran the full Django test suite before committing `8394509` and merging PR #4 (`4db0017`).
 
 -----------------
