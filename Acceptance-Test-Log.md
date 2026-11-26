@@ -115,8 +115,6 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 
 ## Bugs found
 
-## Bugs found
-
 | Bug | Found in | Description (what happened vs. what should happen) | Severity | Reported to | Fixed in (PR / commit) | Re-tested |
 |---|---|---|---|---|---|---|
 | BUG-01 | Doctor live queue (`/queue/doctor/live/`) | **What happened:** After clicking **Call next**, the doctor's live queue had no **Complete consultation** or **Skip patient** buttons/endpoints, blocking consultation completion and the 2-skip "Reception to decide" flow (`AT-A10`).<br>**What should happen:** Active consultations must display working **Complete** and **Skip** buttons that update `QueueEntry.state` and redirect cleanly. | High | Ishmam (D) | PR #37 (`7d1c28f` / `4acb610`) | Yes (Pass — 2026-11-26 on `63dfc4f`) |
