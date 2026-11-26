@@ -42,7 +42,12 @@ docker compose run --rm \
 > *(The screenshot of `coverage report -m` showing **96% TOTAL** coverage here)*
 > `
 <img width="361" height="221" alt="Screenshot 2026-11-26 193509" src="https://github.com/user-attachments/assets/f6dea223-401a-4ed0-9591-4e2ff7756aea" />
-
+<img width="341" height="301" alt="Screenshot 2026-11-26 193851" src="https://github.com/user-attachments/assets/fed08e99-0c44-4991-bfeb-b13e73f5e714" />
+<img width="340" height="329" alt="Screenshot 2026-11-26 193908" src="https://github.com/user-attachments/assets/fc363ef2-6570-4e16-a2d2-3700e2cb0a79" />
+<img width="340" height="334" alt="Screenshot 2026-11-26 193925" src="https://github.com/user-attachments/assets/9f9ef857-7132-413f-84ac-f5fa470abb05" />
+<img width="340" height="331" alt="Screenshot 2026-11-26 193942" src="https://github.com/user-attachments/assets/8b66e8dc-ac25-46ad-8248-b51e6dadb0e6" />
+<img width="335" height="331" alt="Screenshot 2026-11-26 193952" src="https://github.com/user-attachments/assets/2475593e-331f-439e-b38e-bc86556c6ec3" />
+<img width="335" height="323" alt="Screenshot 2026-11-26 194006" src="https://github.com/user-attachments/assets/a87d1173-3134-46c7-8044-234ef372550a" />
 <img width="341" height="323" alt="Screenshot 2026-11-26 193529" src="https://github.com/user-attachments/assets/79185585-52bf-492c-a2f2-18f43691d87e" />
 
 (images/unit-test-coverage.png)`
