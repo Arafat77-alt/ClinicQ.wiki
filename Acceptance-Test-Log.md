@@ -115,9 +115,12 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 
 ## Bugs found
 
+## Bugs found
+
 | Bug | Found in | Description (what happened vs. what should happen) | Severity | Reported to | Fixed in (PR / commit) | Re-tested |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| BUG-01 | Doctor live queue (`/queue/doctor/live/`) | **What happened:** After clicking **Call next**, the doctor's live queue had no **Complete consultation** or **Skip patient** buttons/POST routes, blocking consultation completion and the 2-skip "Reception to decide" flow (`AT-A10`).<br>**What should happen:** Active consultations must display working **Complete** and **Skip** actions that update `QueueEntry.state`. | High | Ishmam (D) | `<FIX_COMMIT_HASH>` | Yes (Pass — 2026-11-26) |
+| BUG-02 | `queueing` URL routing (`doctor_views` / `urls.py`) | **What happened:** Submitting live-queue actions raised `NoReverseMatch` due to URL name/namespace conflicts across `queueing` URL configurations.<br>**What should happen:** `queueing:doctor_complete` and `queueing:doctor_skip` resolve cleanly and redirect back to the doctor's live queue with a status banner. | High | Ishmam (D) | `<FIX_COMMIT_HASH>` | Yes (Pass — 2026-11-26) |
 
 *Severity: High = blocks a Must story or the demo; Medium = wrong result with a workaround; Low = cosmetic.*
 
@@ -125,7 +128,7 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 
 | Tester | Tests run | Passed | Failed | Bugs fixed and re-tested |
 |---|---|---|---|---|
-| Arafat (A) | | | | |
+| Arafat (A) | 12 | 12 | 0 | 2 |
 | Munim (B) | | | | |
 | Fahim (C) | | | | |
 | Ishmam (D) | | | | |
