@@ -14,7 +14,6 @@
 
 ## Content
 
-# 6. Source Code Documentation Tool
 
 To satisfy SRS Requirement **`MAIN-03`** (*automated source code documentation with $\ge 80\%$ public class and function docstring coverage*), ClinicQ uses **Sphinx** with the **Read the Docs (`sphinx_rtd_theme`)** HTML theme. Sphinx is configured in the repository's `docs/` directory (merged in **PR #33**) and extracts documentation directly from our Django models, views, forms, and service modules.
 
