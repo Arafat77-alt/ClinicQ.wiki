@@ -27,23 +27,25 @@ Cross-testing assignment (24 November 2026):
 
 ## A. Arafat tests Fahim's features
 
-Commit tested: `_______`
+Commit tested: `63dfc4f`
+## A. Arafat tests Fahim's features
+
+Commit tested: `<COMMIT_HASH>`
 
 | ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
 |---|---|---|---|---|---|
-| AT-A01 | SYS-04 | Given a day with appointments for several doctors, when the receptionist clicks **Print today's schedule** and then **Print**, then the print preview shows one page per doctor with time, name, phone and status. | | | |
-| AT-A02 | SYS-04 | Given a doctor with no appointments today, when the schedule is printed, then that doctor still gets a page saying "No appointments for this doctor today." | | | |
-| AT-A03 | SYS-04 | Given a doctor, patient or admin is logged in, when they open `/reports/schedule/print/`, then access is refused. | | | |
-| AT-A04 | QUE-03 | Given a walk-in with name, phone and age, when the receptionist chooses a doctor, then the patient is created (or found) and gets the next token in that doctor's queue (first one of the day: `D1-001`). | | | |
-| AT-A05 | QUE-03 | Given a phone number that already belongs to a patient, when a walk-in is registered with it, then the existing patient is reused (no duplicate record) and a message says so. | | | |
-| AT-A06 | QUE-03 | Given two walk-ins for the same doctor and one for another doctor, then tokens are `D1-001`, `D1-002` and `D2-001` (BR-14). | | | |
-| AT-A07 | QUE-09 | Given a patient is waiting, when the receptionist flags **Emergency** and enters a reason, then the patient becomes first in the queue, the doctor sees an alert, and the name, time and reason are recorded. | | | |
-| AT-A08 | QUE-09 | Given two emergencies, then they are ordered by the time they were flagged (BR-09). An empty reason is refused with a plain message. | | | |
-| AT-A09 | QUE-10 | Given a patient is waiting, when the receptionist removes them with the reason "Left clinic", then the entry is removed, the others' positions update and the reason is stored. | | | |
-| AT-A10 | QUE-10 | Given a patient has been skipped twice, when the receptionist opens **Today's queues**, then the patient is marked "Reception to decide" and can be returned to the queue or removed. | | | |
-| AT-A11 | VIS-01 | Given a patient is in consultation, when the doctor saves notes (complaint, findings, diagnosis, advice), then they are stored against that visit with the time and the doctor's name. | | | |
-| AT-A12 | VIS-01 / PRIV-05 | Given saved notes, when a receptionist, the admin, or a doctor who does not have the patient in their queue opens the notes, then access is refused. | | | |
-
+| AT-A01 | SYS-04 | Given a day with appointments for several doctors, when the receptionist clicks **Print today's schedule** and then **Print**, then the print preview shows one page per doctor with time, name, phone and status. | 2026-11-26 | Pass | Print preview renders separate per-doctor pages showing slot time, patient name, mobile number, and status. |
+| AT-A02 | SYS-04 | Given a doctor with no appointments today, when the schedule is printed, then that doctor still gets a page saying "No appointments for this doctor today." | 2026-11-26 | Pass | Empty doctor schedule renders its own page displaying "No appointments for this doctor today." |
+| AT-A03 | SYS-04 | Given a doctor, patient or admin is logged in, when they open `/reports/schedule/print/`, then access is refused. | 2026-11-26 | Pass | Verified HTTP 403 Forbidden for Doctor, Patient, and Admin accounts. |
+| AT-A04 | QUE-03 | Given a walk-in with name, phone and age, when the receptionist chooses a doctor, then the patient is created (or found) and gets the next token in that doctor's queue (first one of the day: `D1-001`). | 2026-11-26 | Pass | Patient created and assigned first daily token `D1-001` in `WAITING` state. |
+| AT-A05 | QUE-03 | Given a phone number that already belongs to a patient, when a walk-in is registered with it, then the existing patient is reused (no duplicate record) and a message says so. | 2026-11-26 | Pass | Reused existing patient record without creating a duplicate and displayed confirmation banner. |
+| AT-A06 | QUE-03 | Given two walk-ins for the same doctor and one for another doctor, then tokens are `D1-001`, `D1-002` and `D2-001` (BR-14). | 2026-11-26 | Pass | Sequential per-doctor prefixes generated `D1-001`, `D1-002`, and `D2-001` accurately. |
+| AT-A07 | QUE-09 | Given a patient is waiting, when the receptionist flags **Emergency** and enters a reason, then the patient becomes first in the queue, the doctor sees an alert, and the name, time and reason are recorded. | 2026-11-26 | Pass | Flagged entry moved to #1 in queue; doctor live queue highlighted emergency badge and reason. |
+| AT-A08 | QUE-09 | Given two emergencies, then they are ordered by the time they were flagged (BR-09). An empty reason is refused with a plain message. | 2026-11-26 | Pass | Earlier emergency remained ahead of second emergency; blank reason rejected with validation error. |
+| AT-A09 | QUE-10 | Given a patient is waiting, when the receptionist removes them with the reason "Left clinic", then the entry is removed, the others' positions update and the reason is stored. | 2026-11-26 | Pass | Entry removed from waiting list, remaining positions updated, and "Left clinic" stored on record. |
+| AT-A10 | QUE-10 | Given a patient has been skipped twice, when the receptionist opens **Today's queues**, then the patient is marked "Reception to decide" and can be returned to the queue or removed. | 2026-11-26 | Pass | After 2 doctor skips, entry appeared under "Reception to decide" and **Return** restored it to `WAITING`. |
+| AT-A11 | VIS-01 | Given a patient is in consultation, when the doctor saves notes (complaint, findings, diagnosis, advice), then they are stored against that visit with the time and the doctor's name. | 2026-11-26 | Pass | Saved Complaint, Findings, Diagnosis, and Advice with timestamp and attending doctor's name. |
+| AT-A12 | VIS-01 / PRIV-05 | Given saved notes, when a receptionist, the admin, or a doctor who does not have the patient in their queue opens the notes, then access is refused. | 2026-11-26 | Pass | Verified HTTP 403 Forbidden for Receptionist, Admin, and unrelated Doctor (`D2`). |
 ## B. Munim tests Arafat's features
 
 Commit tested: `_______`
