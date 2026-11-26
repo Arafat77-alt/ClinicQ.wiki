@@ -1,7 +1,7 @@
 # 11. Unit Testing
 
 **Owner:** Arafat (A)  
-**Status:** Not started
+**Status:** Done
 
 > This page is a placeholder created with the Wiki structure. The owner replaces this box with the section content.
 
@@ -18,7 +18,7 @@
 
 ## 11.1 Test Execution & Coverage Verification
 
-ClinicQ uses Django's `TestCase` framework (`django.test.TestCase`) with transactional database isolation and `coverage.py` to verify business rules, boundary conditions, validation errors, and exception handling. Time-sensitive rules (such as the 2-hour cancellation cutoff, 15-minute check-in grace period, and 24-hour clinical note edit window in `Asia/Dhaka` / `UTC+06:00`) freeze `django.utils.timezone.now` via `unittest.mock.patch` for deterministic execution.
+ClinicQ uses Django's `TestCase` framework (`django.test.TestCase`) with transactional database isolation and `coverage.py` to verify business rules, boundary conditions, validation errors and exception handling. Time-sensitive rules (such as the 2-hour cancellation cutoff, 15-minute check-in grace period and 24-hour clinical note edit window in `Asia/Dhaka` / `UTC+06:00`) freeze `django.utils.timezone.now` via `unittest.mock.patch` for deterministic execution.
 
 ### Running Tests and Coverage Inside Docker
 
@@ -39,8 +39,12 @@ docker compose run --rm \
 * **Static Linting (`ruff check .`):** `All checks passed!`
 
 > **Coverage Screenshot (`MAIN-02`):**
-> *(Paste or upload your terminal screenshot of `coverage report -m` showing **96% TOTAL** coverage here)*
-> `![ClinicQ Unit Test Coverage Report](images/unit-test-coverage.png)`
+> *(The screenshot of `coverage report -m` showing **96% TOTAL** coverage here)*
+> `
+<img width="341" height="323" alt="Screenshot 2026-11-26 193529" src="https://github.com/user-attachments/assets/60f7b535-3867-4a10-b65a-d1082de6f33b" />
+<img width="341" height="323" alt="Screenshot 2026-11-26 193529" src="https://github.com/user-attachments/assets/79185585-52bf-492c-a2f2-18f43691d87e" />
+
+(images/unit-test-coverage.png)`
 
 | Django App | Test Modules | Statements | Missed | Coverage | Primary Scope Verified |
 | :--- | :--- | ---: | ---: | ---: | :--- |
@@ -49,20 +53,20 @@ docker compose run --rm \
 | **`scheduling`** | 3 | 788 | 26 | **97%** | Doctor weekly schedules, mid-shift breaks, doctor leave registration, leave conflict triggers |
 | **`booking`** | 4 | 730 | 32 | **96%** | 15-minute slot generation, double-booking race protection, cancellation cutoffs, reception bookings |
 | **`consultation`** | 1 | 245 | 2 | **99%** | Structured visit notes (`VIS-01`), 24-hour edit cutoff (`BR-15`), cross-doctor history privacy (`PRIV-05`) |
-| **`reports`** | 1 | 117 | 0 | **100%** | Daily consultation volume, average wait time, and doctor utilization metrics |
+| **`reports`** | 1 | 117 | 0 | **100%** | Daily consultation volume, average wait time and doctor utilization metrics |
 | **Total (All Modules)** | **24** | **5,022** | **192** | **96%** | **349 / 349 tests passing (`OK`)** |
 
 ---
 
 ## 11.2 Key Unit Tests Explained
 
-The table below documents **9 representative unit tests** covering normal clinical workflows, exact time boundaries, invalid inputs, and external/concurrency exceptions:
+The table below documents **9 representative unit tests** covering normal clinical workflows, exact time boundaries, invalid inputs and external/concurrency exceptions:
 
 | # | Category | Test Case & Module | SRS / Rule | Input & Preconditions | Expected Outcome Verified |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | **Normal Flow** | `DoctorQueuePageTests.test_doctor_completes_active_patient_from_live_queue`<br>(`queueing/test_doctor_queue.py`) | `QUE-06`<br>`BR-10` | Doctor calls the active patient (`IN_CONSULTATION`), then sends `POST /queue/doctor/live/complete/`. | Flash confirmation `"is now completed"` renders; `QueueEntry.state` transitions to `COMPLETED` and `completed_at` is recorded. |
-| **2** | **Normal Flow** | `WalkInIntakeTests.test_valid_walkin_creates_patient_appointment_and_token`<br>(`queueing/test_walkin.py`) | `QUE-01`<br>`BR-07` | Receptionist submits valid name, 11-digit mobile (`017XXXXXXXX`), age, and an active doctor for today. | Creates `Patient`, walk-in `Appointment`, and `QueueEntry` (`WAITING`) with a sequential daily token number. |
-| **3** | **Normal Flow** | `VisitNotesTests.test_doctor_saves_visit_notes_and_respects_24h_window`<br>(`consultation/test_visit_notes.py`) | `VIS-01`<br>`BR-15` | Assigned doctor submits Complaint, Findings, Diagnosis, and Advice within 24 hours of consultation. | `VisitRecord` saves and persists in patient visit history; edits after 24 hours are rejected with `ValidationError`. |
+| **2** | **Normal Flow** | `WalkInIntakeTests.test_valid_walkin_creates_patient_appointment_and_token`<br>(`queueing/test_walkin.py`) | `QUE-01`<br>`BR-07` | Receptionist submits valid name, 11-digit mobile (`017XXXXXXXX`), age, and an active doctor for today. | Creates `Patient`, walk-in `Appointment` and `QueueEntry` (`WAITING`) with a sequential daily token number. |
+| **3** | **Normal Flow** | `VisitNotesTests.test_doctor_saves_visit_notes_and_respects_24h_window`<br>(`consultation/test_visit_notes.py`) | `VIS-01`<br>`BR-15` | Assigned doctor submits Complaint, Findings, Diagnosis and Advice within 24 hours of consultation. | `VisitRecord` saves and persists in patient visit history; edits after 24 hours are rejected with `ValidationError`. |
 | **4** | **Boundary Case** | `PatientBookingTests.test_cancel_allowed_at_exact_two_hour_boundary`<br>(`booking/test_patient_booking.py`) | `BOOK-05`<br>`BR-04` | Frozen clock at exactly `2 hours 00 minutes` before `slot_start`; patient submits cancellation request. | Cancellation succeeds (`Appointment.Status.CANCELLED`); at `1 hour 59 minutes` before `slot_start`, cancellation is blocked. |
 | **5** | **Boundary Case** | `CheckInGraceTests.test_fifteen_minute_check_in_grace_boundary`<br>(`queueing/test_checkin.py`) | `QUE-03`<br>`BR-08` | Patient checks in at `slot_start + 15 min` (exact grace limit) vs. `slot_start + 16 min` (late arrival). | At `+15 min`, entry retains scheduled `slot_start` priority; at `+16 min`, entry is flagged late and ordered by `check_in_time`. |
 | **6** | **Invalid Input** | `PatientValidationTests.test_malformed_bangladeshi_mobile_rejected`<br>(`accounts/test_patients.py`) | `ACC-02`<br>`BR-01` | Form submitted with non-11-digit number, non-`01` prefix (e.g., `02171234567`), or alphabetic characters. | Form validation fails with clear field error; no `Patient` or `User` record is written to the database. |
