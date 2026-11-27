@@ -57,6 +57,8 @@
 
 <img width="1900" height="916" alt="07-doctor-leave" src="https://github.com/user-attachments/assets/e2d29682-c1b8-4e27-b82d-697a8a4fa27e" />
 
+<img width="1890" height="907" alt="7-doctor-live-queue" src="https://github.com/user-attachments/assets/94cd04ea-7aeb-456c-b6bf-71f4b4d862a1" />
+
 
 **Description:** The weekly hours screen lets the doctor set the days, hours and breaks when patients can book (SCH-02). "My live queue" shows a table with order, token, patient, age, reason and waiting time, with a note that the list updates every 3 seconds and a "Last updated" time (QUE-06). The leave screen lets the doctor mark days off, so no new slots are offered and affected appointments are flagged for rescheduling (SCH-03, BR-13).
 
