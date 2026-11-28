@@ -32,7 +32,7 @@ Each section is written once, on its own page below, and then assembled into the
 | 4 | [Architectural Pattern](04-Architectural-Pattern) | Arafat (A) | DONE |
 | 5 | [Coding Standards](05-Coding-Standards) | Ishmam (D) | DONE |
 | 6 | [Source Code Documentation Tool](06-Source-Code-Documentation-Tool) | Ishmam (D) |DONE |
-| 7 | [UI Design](07-UI-Design) | Munim (B) | Not started |
+| 7 | [UI Design](07-UI-Design) | Munim (B) | DONE |
 | 8 | [Nielsen's Heuristics Evaluation](08-Nielsen-Heuristics-Evaluation) | Munim (B) |DONE |
 | 9 | [Code Review Tools and Findings](09-Code-Review-Tools-and-Findings) | Ishmam (D) | DONE |
 | 10 | [Git Evidence](10-Git-Evidence) | Arafat (A) | DONE |
