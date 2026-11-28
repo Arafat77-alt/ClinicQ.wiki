@@ -82,18 +82,18 @@ Commit tested: `a86b694`
 
 ## D. Ishmam tests Munim's features
 
-Commit tested: `_______`
+Commit tested: `aeb4343`
 
 | ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
 |---|---|---|---|---|---|
-| AT-D01 | QUE-01 | Given an appointment today and arrival within the check-in window, when the receptionist checks the patient in, then the status becomes "Checked-In", a token is issued and the patient enters the queue. | | | |
-| AT-D02 | QUE-01 / BR-05 | Given the patient arrives after the 15-minute grace period but before the no-show limit, when checked in, then they join from their check-in time, are not a no-show, and the receptionist is told why. | | | |
-| AT-D03 | QUE-01 | Given the patient arrives after the no-show limit (slot + 60 min), when the receptionist tries to check in, then they are offered to register a walk-in instead. | | | |
-| AT-D04 | QUE-06 | Given patients are waiting, when the doctor opens their queue, then they are ordered by the queue rule, emergencies are highlighted and the list updates without refreshing. | | | |
-| AT-D05 | QUE-07 | Given the queue is not empty and nobody is in consultation, when the doctor clicks **Call next**, then the first patient becomes "In Consultation" and the patient's live screen shows it within 5 seconds. | | | |
-| AT-D06 | QUE-07 / BR-11 | Given a patient is already in consultation, when the doctor clicks **Call next**, then the system asks to complete the current one first. | | | |
-| AT-D07 | NOT-01 | Given a patient books an appointment, when it is saved, then a message (SMS, email or in-app) with doctor, date, time and reference number is created within 1 minute. | | | |
-| AT-D08 | NOT-03 | Given a doctor's leave affects an appointment, when the leave is saved, then the patient is notified within 1 minute with a link to the appointment. | | | |
+| AT-D01 | QUE-01 | Given an appointment today and arrival within the check-in window, when the receptionist checks the patient in, then the status becomes "Checked-In", a token is issued and the patient enters the queue. | 28 Nov 2026 | Pass | Checked in booked appointment via `/reception/queue/check-in/` (searched by `CQ-` reference and mobile number); status changed to `Checked-In`, token `D1-001` issued, and entry added to `WAITING` queue. |
+| AT-D02 | QUE-01 / BR-05 | Given the patient arrives after the 15-minute grace period but before the no-show limit, when checked in, then they join from their check-in time, are not a no-show, and the receptionist is told why. | 28 Nov 2026 | Pass | Arrival between slot + 15 min and slot + 60 min checked in as late arrival (`effective_time` set to check-in time rather than slot time) with clear notice shown to reception instead of marking No-Show. |
+| AT-D03 | QUE-01 | Given the patient arrives after the no-show limit (slot + 60 min), when the receptionist tries to check in, then they are offered to register a walk-in instead. | 28 Nov 2026 | Pass | Check-in past slot + 60 min refused with plain message directing reception to register the patient as a walk-in (`/reception/queue/walk-in/`, BR-06). |
+| AT-D04 | QUE-06 | Given patients are waiting, when the doctor opens their queue, then they are ordered by the queue rule, emergencies are highlighted and the list updates without refreshing. | 28 Nov 2026 | Pass | Opened `/queue/doctor/live/`; waiting list ordered by emergency first, then `effective_time`, then `check_in_time`; emergency entries highlighted and `/queue/doctor/live/data/` auto-refreshed the list without page reload. |
+| AT-D05 | QUE-07 | Given the queue is not empty and nobody is in consultation, when the doctor clicks **Call next**, then the first patient becomes "In Consultation" and the patient's live screen shows it within 5 seconds. | 28 Nov 2026 | Pass | Clicking **Call next** (`/queue/doctor/live/call-next/`) moved the first waiting entry and appointment to `In Consultation`, and `/queue/live/<id>/` reflected the active consultation within 3 seconds. |
+| AT-D06 | QUE-07 / BR-11 | Given a patient is already in consultation, when the doctor clicks **Call next**, then the system asks to complete the current one first. | 28 Nov 2026 | Pass | Pressing **Call next** while a patient was active displayed plain refusal message: *"A patient is already in consultation. Complete or skip that patient before calling the next one."* |
+| AT-D07 | NOT-01 | Given a patient books an appointment, when it is saved, then a message (SMS, email or in-app) with doctor, date, time and reference number is created within 1 minute. | 28 Nov 2026 | Pass | Booking saved a `Notification` record immediately (`"Your appointment is confirmed with Dr. ... on ... Reference CQ-..."`) in Dhaka time with 3-retry SMS/email fallback to in-app (`REL-04`). |
+| AT-D08 | NOT-03 | Given a doctor's leave affects an appointment, when the leave is saved, then the patient is notified within 1 minute with a link to the appointment. | 28 Nov 2026 | Pass | Saving doctor leave moved affected appointments to `Needs Rescheduling` and immediately created a leave notice containing doctor name, original slot, reference number, and `/booking/appointments/` link. |
 
 ## E. Full end-to-end demo path (Munim)
 
@@ -131,7 +131,7 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 | Arafat (A) | 12 | 12 | 0 | 2 |
 | Munim (B) | | | | |
 | Fahim (C) | 10 | 6 | 3 | 0 (Bug 1 partly fixed; Skip still missing) |
-| Ishmam (D) | | | | |
+| Ishmam (D) | 8 | 8 | 0 | 0 |
 
 ---
 [← Back to Home](Home)
