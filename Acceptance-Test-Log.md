@@ -49,7 +49,7 @@ Commit tested: `<COMMIT_HASH>`
 
 ## B. Munim tests Arafat's features
 
-Commit tested: `0e1a597`
+Commit tested: `ebc64fa` (PR #43)
 
 | ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
 |---|---|---|---|---|---|

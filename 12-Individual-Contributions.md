@@ -20,7 +20,7 @@
 ## 12.1 Repository Summary & Release Baseline
 
 * **Repository:** `https://github.com/Arafat77-alt/ClinicQ`
-* **Final Release Branch & Commit (`main`):** `0e1a597` (*Merge pull request #42 from Arafat77-alt/polish/password-toggle-and-sandbox-otp*)
+* **Final Release Branch & Commit (`main`):** `ebc64fa` (*Merge pull request #43 from Arafat77-alt/fix/wire-booking-and-leave-notifications*)
 * **Total Merged Pull Requests:** 43 (`PR #1` – `PR #43`)
 * **Total Non-Merge Commits:** 71 (`git shortlog -sn --no-merges`)
 
@@ -47,7 +47,8 @@ $ git shortlog -sn --no-merges
      4  Fahim
 
 $ git log -n 5 --oneline
-0e1a597 (HEAD -> main, origin/main) Merge pull request #42 from Arafat77-alt/polish/password-toggle-and-sandbox-otp
+ebc64fa (HEAD -> main, origin/main) Merge pull request #43 from Arafat77-alt/fix/wire-booking-and-leave-notifications
+0e1a597 Merge pull request #42 from Arafat77-alt/polish/password-toggle-and-sandbox-otp
 9e92560 UI: add global password visibility toggle and debug SMS OTP popup
 aeb4343 Merge pull request #41 from Arafat77-alt/fix/QUE-07-message-format
 
