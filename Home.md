@@ -15,8 +15,8 @@ runs in Docker Compose.
 
 | Member | Student ID | GitHub | Report sections |
 |---|---|---|---|
-| Shibly Arafat Chowdhury (A) | 2211452 | [@Arafat77-alt](https://github.com/Arafat77-alt) | 4, 10, 11 and final assembly |
-| Muhtasim Haque Munim (B) | 2321118 | [@munim456](https://github.com/munim456) | 7, 8, 12 and end-to-end demo |
+| Shibly Arafat Chowdhury (A) | 2211452 | [@Arafat77-alt](https://github.com/Arafat77-alt) | 4, 10, 11,12 and final assembly |
+| Muhtasim Haque Munim (B) | 2321118 | [@munim456](https://github.com/munim456) | 7, 8 and end-to-end demo |
 | Mozammel Rahman Fahim (C) | 2321341 | [@RahmanFahim](https://github.com/RahmanFahim) | 1, 2, 3 and Wiki structure |
 | Sakif Ishmam (D) | 2220681 | [@Ishmam2222](https://github.com/Ishmam2222) | 5, 6, 9 and static analysis |
 
