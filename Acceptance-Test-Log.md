@@ -136,7 +136,7 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 | Tester | Tests run | Passed | Failed | Bugs fixed and re-tested |
 |---|---|---|---|---|
 | Arafat (A) | 12 | 12 | 0 | 2 |
-| Munim (B) | 10| 10 | 0 | 0 |
+| Munim (B) | 10| 10 | 0 | 1 |
 | Fahim (C) | 10 | 6 | 3 | 0 (Bug 1 partly fixed; Skip still missing) |
 | Ishmam (D) | 8 | 8 | 0 | 0 |
 
