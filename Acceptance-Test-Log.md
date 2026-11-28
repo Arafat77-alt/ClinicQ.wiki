@@ -69,16 +69,16 @@ Commit tested: `a86b694`
 
 | ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
 |---|---|---|---|---|---|
-| AT-C01 | SCH-01 | Given the admin fills in all required fields on the doctor profile page, when saved, then the doctor appears in patient search with specialty and room. | | | |
-| AT-C02 | SCH-01 | Given a doctor has future appointments, when the admin tries to delete the doctor, then the system offers to deactivate instead, and a deactivated doctor disappears from search. | | | |
-| AT-C03 | SCH-01 | Given a doctor code that is already used, when the admin saves, then a plain-words message explains the problem. | | | |
-| AT-C04 | SYS-02 | Given a phone screen 360px wide (Chrome DevTools), when a patient registers and books, then nothing needs sideways scrolling and every button is at least 44 × 44 px. | | | |
-| AT-C05 | SYS-02 | Given 360px width, when each page is opened (login, staff accounts, availability, find a doctor, free times, reception booking, today's queues, live status), then no page scrolls sideways. | | | |
-| AT-C06 | QUE-08 | Given a patient is in consultation, when the doctor clicks **Complete**, then the status becomes "Completed" and the duration is recorded. | | | |
-| AT-C07 | QUE-08 | Given a called patient does not respond, when the doctor clicks **Skip**, then the patient returns to waiting behind current waiters. | | | |
-| AT-C08 | QUE-08 / BR-10 | Given a patient was skipped twice, then the doctor can no longer skip them and the patient shows as "Reception to decide". | | | |
-| AT-C09 | QUE-04 | Given a checked-in patient is 3rd in line, when someone ahead is called, then their position changes to 2nd within 5 seconds and the estimate updates. | | | |
-| AT-C10 | QUE-04 / BR-12 | Given an estimate is shown, when the patient reads it, then it is a range (for example "about 20–30 min"), not an exact time. | | | |
+| AT-C01 | SCH-01 | Given the admin fills in all required fields on the doctor profile page, when saved, then the doctor appears in patient search with specialty and room. | 27 Nov 2026 | Pass | Saved D1 (Medicine, room 101); message "was added and now appears in patient search"; shown in Find a doctor. |
+| AT-C02 | SCH-01 | Given a doctor has future appointments, when the admin tries to delete the doctor, then the system offers to deactivate instead, and a deactivated doctor disappears from search. | 27 Nov 2026 | Pass | Delete on D10 (2 future appointments) showed "Doctors cannot be permanently deleted" with "Deactivate doctor instead"; after deactivating, the doctor no longer appeared in Find a doctor. |
+| AT-C03 | SCH-01 | Given a doctor code that is already used, when the admin saves, then a plain-words message explains the problem. | 27 Nov 2026 | Pass | Plain-words message shown for a repeated doctor code. |
+| AT-C04 | SYS-02 | Given a phone screen 360px wide (Chrome DevTools), when a patient registers and books, then nothing needs sideways scrolling and every button is at least 44 × 44 px. | 27 Nov 2026 | Pass | Chrome DevTools, responsive width 360px; registration and booking pages: no sideways scrolling, buttons easy to tap. |
+| AT-C05 | SYS-02 | Given 360px width, when each page is opened (login, staff accounts, availability, find a doctor, free times, reception booking, today's queues, live status), then no page scrolls sideways. | 27 Nov 2026 | Pass | Login, Find a doctor, doctor's free times, My appointments and the live status page checked at 360px: no sideways scrolling. |
+| AT-C06 | QUE-08 | Given a patient is in consultation, when the doctor clicks **Complete**, then the status becomes "Completed" and the duration is recorded. | 27 Nov 2026 | Fail | After Call next, the doctor page showed only "Call next" and "Back to home"; no Complete button. Pressing Call next again: "A patient is already in consultation. Complete or skip that patient before calling the next one." See Bug 1. Re-test on 28 Nov: Fail as observed by the tester. |
+| AT-C07 | QUE-08 | Given a called patient does not respond, when the doctor clicks **Skip**, then the patient returns to waiting behind current waiters. | 27 Nov 2026 | Fail | No Skip button on the doctor page (also not present on main at commit aeb4343, 28 Nov). See Bug 1. |
+| AT-C08 | QUE-08 / BR-10 | Given a patient was skipped twice, then the doctor can no longer skip them and the patient shows as "Reception to decide". | 27 Nov 2026 | Fail | Cannot be done from the app because Skip does not exist on the doctor page; the rule exists in queueing/completion.py (PR [#27](https://github.com/Arafat77-alt/ClinicQ/pull/27)) and passes its unit tests. See Bug 1. |
+| AT-C09 | QUE-04 | Given a checked-in patient is 3rd in line, when someone ahead is called, then their position changes to 2nd within 5 seconds and the estimate updates. | 27 Nov 2026 | Not testable | Call next was blocked by Bug 1, so nobody ahead could be called. The page states it auto-updates every 3 seconds. |
+| AT-C10 | QUE-04 / BR-12 | Given an estimate is shown, when the patient reads it, then it is a range (for example "about 20–30 min"), not an exact time. | 27 Nov 2026 | Pass | Live page shows token, queue position and "about … min" as a range. The patient's My appointments page has no link to this page (address typed by hand). See Bug 2. |
 
 ## D. Ishmam tests Munim's features
 
@@ -119,6 +119,8 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 |---|---|---|---|---|---|---|
 | BUG-01 | Doctor live queue (`/queue/doctor/live/`) | **What happened:** After clicking **Call next**, the doctor's live queue had no **Complete consultation** or **Skip patient** buttons/endpoints, blocking consultation completion and the 2-skip "Reception to decide" flow (`AT-A10`).<br>**What should happen:** Active consultations must display working **Complete** and **Skip** buttons that update `QueueEntry.state` and redirect cleanly. | High | Ishmam (D) | PR #37 (`7d1c28f` / `4acb610`) | Yes (Pass — 2026-11-26 on `63dfc4f`) |
 | BUG-02 | Form validation rendering & `queueing` URL routing | **What happened:** Form validation error messages rendered inconsistently on invalid submissions and live-queue POST endpoints hit `NoReverseMatch` URL routing conflicts.<br>**What should happen:** Form validation errors display cleanly inline and `queueing:doctor_complete` / `queueing:doctor_skip` resolve without routing errors. | Medium | Ishmam (D) | PR #37 (`7d1c28f` / `4acb610`) | Yes (Pass — 2026-11-26 on `63dfc4f`) |
+| 3 | AT-C06 to AT-C08 | The doctor's live queue page had no Complete or Skip button. The rules exist in queueing/completion.py (PR #27) but no page called them, so the patient stayed In consultation and Call next was blocked (BR-11). | High | Ishmam, Arafat | Complete: PR [#40](https://github.com/Arafat77-alt/ClinicQ/pull/40) (27 Nov). Skip: not fixed. (#37 and #38 added both buttons on 26 Nov but are not in the current history of main.) | 28 Nov: Fail as observed by the tester; Skip still missing |
+| 4 | AT-C10 | The patient's My appointments page has no link to the live status page; the patient must type /queue/live/&lt;id&gt;/. | Medium | Ishmam | | |
 
 *Severity: High = blocks a Must story or the demo; Medium = wrong result with a workaround; Low = cosmetic.*
 
@@ -128,7 +130,7 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 |---|---|---|---|---|
 | Arafat (A) | 12 | 12 | 0 | 2 |
 | Munim (B) | | | | |
-| Fahim (C) | | | | |
+| Fahim (C) | 10 | 6 | 3 | 0 (Bug 1 partly fixed; Skip still missing) |
 | Ishmam (D) | | | | |
 
 ---
