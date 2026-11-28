@@ -29,21 +29,20 @@ Each section is written once, on its own page below, and then assembled into the
 | 1 | [Software Requirements Specification (SRS)](01-Software-Requirements-Specification) | Fahim (C) | Done |
 | 2 | [Software Design Specification (SDS)](02-Software-Design-Specification) | Fahim (C) | Done |
 | 3 | [Trello and Discord Evidence](03-Trello-and-Discord-Evidence) | Fahim (C) | Done |
-| 4 | [Architectural Pattern](04-Architectural-Pattern) | Arafat (A) | Not started |
-| 5 | [Coding Standards](05-Coding-Standards) | Ishmam (D) | Not started |
-| 6 | [Source Code Documentation Tool](06-Source-Code-Documentation-Tool) | Ishmam (D) | Not started |
+| 4 | [Architectural Pattern](04-Architectural-Pattern) | Arafat (A) | DONE |
+| 5 | [Coding Standards](05-Coding-Standards) | Ishmam (D) | DONE |
+| 6 | [Source Code Documentation Tool](06-Source-Code-Documentation-Tool) | Ishmam (D) |DONE |
 | 7 | [UI Design](07-UI-Design) | Munim (B) | Not started |
-| 8 | [Nielsen's Heuristics Evaluation](08-Nielsen-Heuristics-Evaluation) | Munim (B) | Not started |
-| 9 | [Code Review Tools and Findings](09-Code-Review-Tools-and-Findings) | Ishmam (D) | Not started |
-| 10 | [Git Evidence](10-Git-Evidence) | Arafat (A) | Not started |
-| 11 | [Unit Testing](11-Unit-Testing) | Arafat (A) | Not started |
-| 12 | [Individual Contributions](12-Individual-Contributions) | Munim (B) compiles | Not started |
+| 8 | [Nielsen's Heuristics Evaluation](08-Nielsen-Heuristics-Evaluation) | Munim (B) |DONE |
+| 9 | [Code Review Tools and Findings](09-Code-Review-Tools-and-Findings) | Ishmam (D) | DONE |
+| 10 | [Git Evidence](10-Git-Evidence) | Arafat (A) | DONE |
+| 11 | [Unit Testing](11-Unit-Testing) | Arafat (A) | DONE |
+| 12 | [Individual Contributions](12-Individual-Contributions) | Arafat(A) | DONE |
 
 **Testing evidence:** [Acceptance Test Log](Acceptance-Test-Log), the results of peer cross-testing against
 the SRS Given / When / Then criteria. Sections 11 and 12 use it as evidence.
 
-*Owners: update the Status column when your page changes. Allowed values: Not started, In progress,
-In review, Done.*
+
 
 ## Ground rules for the final week (from 24 November)
 
