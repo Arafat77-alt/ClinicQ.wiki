@@ -1,7 +1,7 @@
 # 1. Software Requirements Specification (SRS)
 
 **Owner:** Fahim (C)  
-**Status:** In review  
+**Status:** Done  
 **Document:** ClinicQ Software Requirements Specification, **version 1.2**  
 **Base document:** [`docs/SRS/ClinicQ_SRS.pdf`](https://github.com/Arafat77-alt/ClinicQ/blob/main/docs/SRS/ClinicQ_SRS.pdf) (v1.1, submitted 28 October 2026)
 
@@ -109,8 +109,8 @@ PR numbers, authors and merge dates are taken from the GitHub pull request list 
 | QUE-03 | Register a walk-in and give a token | 5 | [#24](https://github.com/Arafat77-alt/ClinicQ/pull/24) | `feature/QUE-03-walk-in` | RahmanFahim | 22 Nov 2026 | `queueing/test_walkin.py` | AT-A04 to AT-A06 |
 | QUE-04 | Patient sees token, position and estimate live | 8 | [#19](https://github.com/Arafat77-alt/ClinicQ/pull/19), [#27](https://github.com/Arafat77-alt/ClinicQ/pull/27) | `feature/QUE-04-estimate`, `feature/QUE-08-completion` | Ishmam2222 | 21 and 22 Nov 2026 | `queueing/test_estimate.py`, `queueing/test_live.py` | AT-C09, AT-C10 |
 | QUE-06 | Doctor sees live queue | 5 | [#29](https://github.com/Arafat77-alt/ClinicQ/pull/29) | `feature/QUE-06-doctor-queue` | munim456 | 23 Nov 2026 | `queueing/test_doctor_queue.py` | AT-D04 |
-| QUE-07 | Doctor calls the next patient | 5 | [#30](https://github.com/Arafat77-alt/ClinicQ/pull/30) | `feature/QUE-07-call-next` | munim456 | 23 Nov 2026 | `queueing/test_call_next.py` | AT-D05, AT-D06 |
-| QUE-08 | Doctor completes or skips | 5 | [#27](https://github.com/Arafat77-alt/ClinicQ/pull/27) | `feature/QUE-08-completion` | Ishmam2222 | 22 Nov 2026 | `queueing/test_completion.py` | AT-C06 to AT-C08 |
+| QUE-07 | Doctor calls the next patient | 5 | [#30](https://github.com/Arafat77-alt/ClinicQ/pull/30), [#41](https://github.com/Arafat77-alt/ClinicQ/pull/41) | `feature/QUE-07-call-next` | munim456 | 23 Nov 2026 | `queueing/test_call_next.py` | AT-D05, AT-D06 |
+| QUE-08 | Doctor completes or skips | 5 | [#27](https://github.com/Arafat77-alt/ClinicQ/pull/27), [#40](https://github.com/Arafat77-alt/ClinicQ/pull/40) | `feature/QUE-08-completion` | Ishmam2222 | 22 Nov 2026 | `queueing/test_completion.py` | AT-C06 to AT-C08 |
 | QUE-09 | Flag an emergency with a reason | 3 | [#25](https://github.com/Arafat77-alt/ClinicQ/pull/25) | `feature/QUE-09-10-emergency-and-remove` | RahmanFahim | 22 Nov 2026 | `queueing/test_queue_actions.py` | AT-A07, AT-A08 |
 | QUE-10 | Move or remove a patient with a reason | 3 | [#25](https://github.com/Arafat77-alt/ClinicQ/pull/25) | `feature/QUE-09-10-emergency-and-remove` | RahmanFahim | 22 Nov 2026 | `queueing/test_queue_actions.py` | AT-A09, AT-A10 |
 | VIS-01 | Doctor records visit notes | 5 | [#26](https://github.com/Arafat77-alt/ClinicQ/pull/26) | `feature/VIS-01-visit-notes` | RahmanFahim | 22 Nov 2026 | `consultation/test_visit_notes.py` | AT-A11, AT-A12 |
@@ -120,16 +120,18 @@ PR numbers, authors and merge dates are taken from the GitHub pull request list 
 | SYS-04 | Print today's schedule per doctor | 2 | [#23](https://github.com/Arafat77-alt/ClinicQ/pull/23) | `feature/SYS-04-print-schedule` | RahmanFahim | 22 Nov 2026 | `reports/tests.py` | AT-A01 to AT-A03 |
 
 **Coverage of Release 1:** 26 of 26 Must stories (109 points) have a merged pull request with automated
-tests. The *Acceptance test* column points to the rows of the [Acceptance Test Log](Acceptance-Test-Log),
+tests. On 28 Nov 2026 the full suite on `main` (commit `aeb4343`) ran 347 tests, all passing. The *Acceptance test* column points to the rows of the [Acceptance Test Log](Acceptance-Test-Log),
 which records whether each confirmation criterion was demonstrated (Definition of Done, Appendix D).
 
 **Notes for reviewers**
 - Some files were committed straight to `main` instead of through a pull request. They are recorded here so
-  the trace is complete: `dd7a094` (SCH-01 page templates), `dfd3bc6` (QUE-04 live status page template),
-  `bece462` (URL wiring) and `e2f807d` (CI workflow and pull request template), all on 22 Nov 2026;
-  `beca6f4`, `563fdff`, `8fe5c05`, `edcdcc1` (CI fixes) and `964db4d` (mobile layout rules), all on 24 Nov 2026.
-- QUE-08: the business rules and tests are in PR #27. Whether the doctor can trigger **Complete** and **Skip**
-  from a page is checked by AT-C06 to AT-C08. *If a bug is logged there, link it here.*
+  the trace is complete: `25998df` (SCH-01 page templates), `5b35f32` (QUE-04 live status page template),
+  `1c36025` (URL wiring) and `61fac2a` (CI workflow and pull request template), all on 22 Nov 2026;
+  `f3b67f6`, `549412e`, `73730ec`, `40b6ab8` (CI fixes) and `cfbbaa6` (mobile layout rules), all on 24 Nov 2026.
+  (Commit IDs are those on `main` after its history was rewritten on 28 Nov 2026.)
+- QUE-08: the business rules and tests are in PR #27. Cross-testing on 27 Nov 2026 (AT-C06 to AT-C08) found that the
+  doctor's page had no Complete or Skip button. **Complete** was added by PR [#40](https://github.com/Arafat77-alt/ClinicQ/pull/40)
+  (27 Nov). **Skip** is still not offered on the doctor's page; see the Acceptance Test Log, Bug 1.
 
 ## 1.4 Foundation and quality pull requests
 
@@ -151,6 +153,20 @@ depend on.
 | [#22](https://github.com/Arafat77-alt/ClinicQ/pull/22) | MAIN-03: Ruff config, PR template and GitHub Actions CI | Ishmam2222 | 21 Nov 2026 | MAIN-03, MAIN-04 |
 | [#33](https://github.com/Arafat77-alt/ClinicQ/pull/33) | Docs: configure Sphinx autodoc and generate API documentation | Arafat77-alt | 24 Nov 2026 | MAIN-03 |
 
+**Bug-fix pull requests after the feature freeze (24 November):**
+
+| PR | Title | Opened by | Merged (UTC) | Fixes |
+|---|---|---|---|---|
+| [#35](https://github.com/Arafat77-alt/ClinicQ/pull/35) | Fix: button spacing on home dashboard, duplicate walk-in error removed | Arafat77-alt | 25 Nov 2026 | UI issues from cross-testing |
+| [#37](https://github.com/Arafat77-alt/ClinicQ/pull/37) | Fix: add doctor complete/skip controls and clean form validation errors | Arafat77-alt | 26 Nov 2026 | QUE-08 (see note) |
+| [#38](https://github.com/Arafat77-alt/ClinicQ/pull/38) | Test: unit tests for doctor live queue complete and skip endpoints | Arafat77-alt | 26 Nov 2026 | QUE-08 (see note) |
+| [#40](https://github.com/Arafat77-alt/ClinicQ/pull/40) | Fix doctor live queue actions on current main | munim456 | 27 Nov 2026 | QUE-08: Complete button |
+| [#41](https://github.com/Arafat77-alt/ClinicQ/pull/41) | QUE-07: format call-next refusal as plain text | munim456 | 28 Nov 2026 | QUE-07 message shown as a Python list |
+
+*Note:* GitHub lists #37 and #38 as merged, but their changes are not in the current history of `main` (they were lost
+when the history of `main` was rewritten); #40 restored the Complete action. PR #34 (opened by RahmanFahim, 25 Nov)
+merged no file changes.
+
 ## 1.5 Should and Could stories: status
 
 Release 2 (Should) and Release 3 (Could) were a prioritised backlog, not a commitment (SRS Appendix B).
@@ -165,7 +181,8 @@ The feature freeze on 24 November ended development. Their status:
 | AUTH-03, AUTH-07, AUTH-08, AUTH-09 | Should | Not built | — |
 | SCH-04, SCH-05 | Should | Not built | Grace period and cut-off are constants in code (`queueing/services.py`, `queueing/checkin.py`). |
 | SCH-06, BKG-08, BKG-11, QUE-02, QUE-15, VIS-06, NOT-05, ADM-04 | Could | Not built | — |
-| BKG-06, BKG-07, BKG-10, QUE-05, QUE-11, QUE-12, QUE-14, VIS-03, VIS-04, VIS-05, NOT-02, NOT-04, ADM-01, ADM-02, ADM-03, SYS-01, SYS-03, SYS-05 | Should | Not built | — |
+| QUE-11 "Now serving" waiting-room display | Should | **Built** | PR [#36](https://github.com/Arafat77-alt/ClinicQ/pull/36) (munim456, 25 Nov 2026), `queueing/display.py`, `queueing/test_public_display.py`; public page `/queue/display/`. |
+| BKG-06, BKG-07, BKG-10, QUE-05, QUE-12, QUE-14, VIS-03, VIS-04, VIS-05, NOT-02, NOT-04, ADM-01, ADM-02, ADM-03, SYS-01, SYS-03, SYS-05 | Should | Not built | — |
 
 ## 1.6 Business rules to tests
 
@@ -218,7 +235,8 @@ The SRS planned six one-week sprints for Release 1 (Appendix B). Actual merge da
 | Sprint 5 | QUE-04, QUE-08, QUE-09, VIS-01 | 21 Nov (#19), 22 Nov (#25, #26, #27) |
 | Sprint 6 | NOT-01, NOT-03, QUE-10, SYS-04 | 22 Nov (#23, #25), 23 Nov (#31, #32) |
 
-Feature freeze: 24 November 2026. Documentation (Sphinx, #33) merged the same day.
+Feature freeze: 24 November 2026. Documentation (Sphinx, #33) merged the same day. After the freeze: bug fixes #35, #40, #41
+(and #37, #38, see 1.4) and one Should story, QUE-11 (#36).
 
 ## 1.9 Appendix C (v1.2): elicitation and validation log
 
@@ -231,8 +249,8 @@ place. Planned activities that did not happen are listed as **not carried out**,
 | Activity | With whom | Date | What we learned / changed |
 |---|---|---|---|
 | Consistency review of v1.0 (stories, rules, NFRs, risks, release plan) | Team | Before 28 Oct 2026 | Five dependency problems fixed (SRS A.5): QUE-10, NOT-03 and SYS-04 raised to Must; QUE-07 and NOT-03 criteria rewritten. |
-| Submission of SRS v1.1 | Course instructor | 28 Oct 2026 | ✏️ *Fahim: write the feedback received, or "No written feedback received".* |
-| Peer acceptance testing of all Must stories against the Given / When / Then criteria | Team (each member tests another's work) | 24–25 Nov 2026 | See [Acceptance Test Log](Acceptance-Test-Log). ✏️ *Fahim: summarise the failures found and the requirement changes they caused, if any.* |
+| Submission of SRS v1.1 | Course instructor | 28 Oct 2026 | The instructor approved SRS v1.1; no changes were requested. |
+| Peer acceptance testing of all Must stories against the Given / When / Then criteria | Team (each member tests another's work) | 24–25 Nov 2026 | See [Acceptance Test Log](Acceptance-Test-Log). Fahim's tests of Ishmam's features (AT-C01 to AT-C10) passed for doctor profiles, duplicate-code message, deactivate-instead-of-delete and the live waiting-time range, and found two problems: the doctor's queue page had no Complete or Skip button (QUE-08), so a consultation could not be finished and Call next stayed blocked; and the patient's appointment list has no link to the live status page. Both were reported to the team; Complete was added in PR #40. No requirement wording changed. |
 | Interview with a receptionist | — | — | Not carried out within the course timeline. |
 | Interview with a doctor | — | — | Not carried out within the course timeline. |
 | Interviews with patients (at least 5) | — | — | Not carried out within the course timeline. |
@@ -245,25 +263,25 @@ place. Planned activities that did not happen are listed as **not carried out**,
 
 ## 1.10 Check against the faculty SRS guideline
 
-✏️ *Fahim: open the faculty's "How to Write an SRS" guideline and tick each item only after checking it in the
-v1.2 document. Add any item from the guideline that is missing from this list.*
+Each item was checked against the SRS document (v1.1 sections, plus the v1.2 changes on this page).
 
-| Item | SRS location | Checked |
+| Item | SRS location | Present |
 |---|---|---|
-| Purpose, audience, intended use, scope | §1.1–1.4 | ☐ |
-| Definitions and acronyms (with the v1.2 additions) | §1.6 | ☐ |
-| References | §1.7 | ☐ |
-| User classes, needs, environment, constraints, assumptions | §2.1–2.5 | ☐ |
-| Functional requirements as user stories with testable confirmations, priority and size | §3.1 | ☐ |
-| Measurable non-functional requirements with a verification method | §3.2 | ☐ |
-| Business rules, numbered and linked to stories | §3.3 | ☐ |
-| External interfaces | §3.4 | ☐ |
-| Data requirements | §3.5 | ☐ |
-| Traceability (stories ↔ rules ↔ risks ↔ implementation) | Appendix A, A.6 | ☐ |
-| Release plan and actual delivery | Appendix B, B.1 | ☐ |
-| Elicitation and validation log with real entries only | Appendix C | ☐ |
-| Definition of Ready and Done | Appendix D | ☐ |
-| Revision history and version on every page header | Cover, headers, 1.1 | ☐ |
+| Purpose, intended audience, intended use, product scope | §1.1–1.4 | ✔ |
+| Risks with likelihood × impact rating | §1.5 | ✔ |
+| Definitions and acronyms (with the v1.2 additions) | §1.6 + Change 2 | ✔ |
+| References and document conventions | §1.7–1.8 | ✔ |
+| User classes, user needs, operating environment, constraints, assumptions | §2.1–2.5 | ✔ |
+| Functional requirements as user stories with Given / When / Then confirmations, MoSCoW priority and points | §3.1 (62 stories) | ✔ |
+| Measurable non-functional requirements (ISO/IEC 25010) with a verification method | §3.2 | ✔ |
+| Numbered business rules linked to stories | §3.3 (BR-01 to BR-16) | ✔ |
+| External interfaces | §3.4 | ✔ |
+| Data requirements | §3.5 | ✔ |
+| Traceability: stories ↔ roles, rules, risks, SDS, and (v1.2) implementation | Appendix A, A.6 | ✔ |
+| Release plan and actual delivery | Appendix B, B.1 | ✔ |
+| Elicitation and validation log with real entries only | Appendix C (v1.2) | ✔ |
+| Definition of Ready and Definition of Done | Appendix D | ✔ |
+| Version number, revision history, page headers | Cover, 1.1, Change 6 | ✔ |
 
 ---
 [← Back to Home](Home) · Next: [2. Software Design Specification](02-Software-Design-Specification)

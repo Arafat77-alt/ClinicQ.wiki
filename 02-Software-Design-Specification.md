@@ -1,7 +1,7 @@
 # 2. Software Design Specification (SDS)
 
 **Owner:** Fahim (C)  
-**Status:** In review  
+**Status:** Done  
 **Document:** ClinicQ Software Design Specification, **version 1.1**  
 **Base document:** [`docs/SDS/ClinicQ-SDS.pdf`](https://github.com/Arafat77-alt/ClinicQ/blob/main/docs/SDS/ClinicQ-SDS.pdf) (v1.0, 28 October 2026)
 
@@ -42,7 +42,7 @@ Contents
 | Doctor | Primary, human | Sets availability and leave, calls patients, completes or skips, writes visit notes | Email + password |
 | Clinic Administrator | Primary, human | Manages staff accounts and doctor profiles | Email + password; also Django admin site |
 | Notification Service | External system | Delivers SMS / email; in Release 1 messages are printed to the console and kept as in-app `Notification` records | — |
-| Waiting-Room Display | External system | Shows "now serving" tokens without names (designed; QUE-11 not built) | — |
+| Waiting-Room Display | External system | Shows "now serving" tokens without names (QUE-11, #36) | Public page `/queue/display/` |
 
 ## 2.2 Use case list and implementation status
 
@@ -64,7 +64,7 @@ Contents
 | UC-14 | Print Daily Schedule | Receptionist | SYS-04 | Implemented | #23 |
 | UC-15 | Set Availability and Leave | Doctor | SCH-02, SCH-03, NOT-03 | Implemented | #10, #14, #32 |
 | UC-16 | View Queue and Call Next Patient | Doctor | QUE-06, QUE-07 | Implemented | #29, #30 |
-| UC-17 | Complete or Skip Consultation | Doctor | QUE-08 | Business rules implemented; see note in UC-17 | #27 |
+| UC-17 | Complete or Skip Consultation | Doctor | QUE-08 | Complete implemented; Skip not on the page yet | #27, #40 |
 | UC-18 | Record Visit Notes and Prescription | Doctor | VIS-01, VIS-03 | Notes implemented; prescription not built | #26 |
 | UC-19 | View Patient History | Doctor | VIS-02 | Partial | #26 |
 | UC-20 | Manage Staff Accounts | Clinic Administrator | AUTH-05, AUTH-06 | Implemented | #7, #9 |
@@ -72,7 +72,7 @@ Contents
 | UC-22 | View Reports and Audit Log | Clinic Administrator | ADM-01–03, AUTH-07 | Designed, not built | — |
 | UC-23 | Process Data Requests | Clinic Administrator | SYS-05 | Designed, not built | — |
 | UC-24 | Send Notification | Notification Service | NOT-01, NOT-03 | Implemented (console and in-app) | #8, #31, #32 |
-| UC-25 | Show Queue on Waiting-Room Display | Waiting-Room Display | QUE-11 | Designed, not built | — |
+| UC-25 | Show Queue on Waiting-Room Display | Waiting-Room Display | QUE-11 | Implemented | #36 |
 
 ## 2.3 Detailed use case narratives
 
@@ -334,7 +334,7 @@ ClinicQ URLs. Error messages are written in plain words (USAB-06).
 - **Main success scenario (complete):** 1. The doctor clicks **Complete**. 2. The entry becomes **Completed**, the duration is recorded (`completed_at − started_at`), and the appointment becomes **Completed**. The duration feeds the average used by the estimate (BR-12).
 - **Main success scenario (skip):** 1. The doctor clicks **Skip**. 2. First skip: the patient returns to **Waiting** with effective time = now (behind all current waiters). 3. Second skip: the patient moves to **Reception to decide** (UC-11). 4. A third skip is refused with a plain message.
 - **Postconditions:** The doctor is free to call the next patient (BR-11).
-- **Status:** Business rules and tests implemented in `queueing/completion.py` (#27). ✏️ *Fahim: after cross-test AT-C06 to AT-C08, state here whether the doctor's page offers the Complete and Skip buttons, and link the fix if a bug was logged.*
+- **Status:** Business rules and tests implemented in `queueing/completion.py` (#27). **Found in acceptance testing (27 Nov 2026, AT-C06 to AT-C08):** the doctor's page had no Complete or Skip button. **Complete** was added by PR #40 (`queueing/doctor_views.py`, `complete_current`; button on the live queue page). **Skip** is still not offered on the doctor's page, so the skip rules can only be exercised by the unit tests.
 
 #### UC-18: Record Visit Notes and Prescription
 - **Goal:** Complete the patient's record for this visit.
@@ -417,10 +417,15 @@ ClinicQ URLs. Error messages are written in plain words (USAB-06).
 
 #### UC-25: Show Queue on Waiting-Room Display
 - **Goal:** Patients in the waiting room see which token is being served.
-- **Actors:** Waiting-Room Display.
-- **Stories / rules:** QUE-11, QUE-15, PRIV-03, COMP-03.
-- **Main success scenario (designed):** A public screen shows, per doctor, the current token and the next few tokens, readable from 5 metres, with **no names** (PRIV-03).
-- **Status:** Designed, not built (Should).
+- **Actors:** Waiting-Room Display (a public screen in the clinic).
+- **Stories / rules:** QUE-11, PRIV-03, COMP-03.
+- **Preconditions:** None; the page is public and needs no login.
+- **Trigger:** The display opens `/queue/display/`.
+- **Main success scenario:** 1. For each doctor, the page shows the token now being served and the waiting tokens.
+  2. It asks the server for fresh data at a regular interval (`/queue/display/data/`). 3. Only tokens and doctors are
+  shown, **never patient names** (PRIV-03).
+- **Status:** Implemented (#36, `queueing/display.py`, tests in `queueing/test_public_display.py`). Announcing the token
+  aloud (QUE-15) is not built.
 
 ---
 
@@ -551,7 +556,7 @@ can. Code: `consultation/models.py`, `consultation/services.py`.*
 | ClinicQ → Doctor | Live queue with emergencies highlighted; readable earlier visits | UC-16, UC-19 |
 | Administrator → ClinicQ | Staff accounts; doctor profiles; deactivation | UC-20, UC-21 |
 | ClinicQ → Notification Service | Message text, recipient, channel | UC-24 |
-| ClinicQ → Waiting-Room Display | Tokens only, no names (designed) | UC-25 |
+| ClinicQ → Waiting-Room Display | Tokens only, no names | UC-25 |
 
 ---
 
