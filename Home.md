@@ -26,9 +26,9 @@ Each section is written once, on its own page below, and then assembled into the
 
 | # | Page | Owner | Status |
 |---|---|---|---|
-| 1 | [Software Requirements Specification (SRS)](01-Software-Requirements-Specification) | Fahim (C) | In review |
-| 2 | [Software Design Specification (SDS)](02-Software-Design-Specification) | Fahim (C) | In review |
-| 3 | [Trello and Discord Evidence](03-Trello-and-Discord-Evidence) | Fahim (C) | Screenshots pending |
+| 1 | [Software Requirements Specification (SRS)](01-Software-Requirements-Specification) | Fahim (C) | Done |
+| 2 | [Software Design Specification (SDS)](02-Software-Design-Specification) | Fahim (C) | Done |
+| 3 | [Trello and Discord Evidence](03-Trello-and-Discord-Evidence) | Fahim (C) | Done |
 | 4 | [Architectural Pattern](04-Architectural-Pattern) | Arafat (A) | Not started |
 | 5 | [Coding Standards](05-Coding-Standards) | Ishmam (D) | Not started |
 | 6 | [Source Code Documentation Tool](06-Source-Code-Documentation-Tool) | Ishmam (D) | Not started |
