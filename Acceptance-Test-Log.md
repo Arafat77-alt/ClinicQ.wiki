@@ -65,7 +65,7 @@ Commit tested: `_______`
 
 ## C. Fahim tests Ishmam's features
 
-Commit tested: `_______`
+Commit tested: `a86b694`
 
 | ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
 |---|---|---|---|---|---|
