@@ -1,7 +1,7 @@
 # 5. Coding Standards
 
 **Owner:** Ishmam (D)  
-**Status:** Not started
+**Status:** Done
 
 > This page is a placeholder created with the Wiki structure. The owner replaces this box with the section content.
 
