@@ -46,9 +46,23 @@ Commit tested: `<COMMIT_HASH>`
 | AT-A10 | QUE-10 | Given a patient has been skipped twice, when the receptionist opens **Today's queues**, then the patient is marked "Reception to decide" and can be returned to the queue or removed. | 2026-11-26 | Pass | After 2 doctor skips, entry appeared under "Reception to decide" and **Return** restored it to `WAITING`. |
 | AT-A11 | VIS-01 | Given a patient is in consultation, when the doctor saves notes (complaint, findings, diagnosis, advice), then they are stored against that visit with the time and the doctor's name. | 2026-11-26 | Pass | Saved Complaint, Findings, Diagnosis, and Advice with timestamp and attending doctor's name. |
 | AT-A12 | VIS-01 / PRIV-05 | Given saved notes, when a receptionist, the admin, or a doctor who does not have the patient in their queue opens the notes, then access is refused. | 2026-11-26 | Pass | Verified HTTP 403 Forbidden for Receptionist, Admin, and unrelated Doctor (`D2`). |
+
 ## B. Munim tests Arafat's features
 
-Commit tested: `_______`
+Commit tested: 0e1a597
+
+| ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
+|---|---|---|---|---|---|
+| AT-B01 | AUTH-01 | Given a valid Bangladeshi mobile number, when the correct OTP is entered within 5 minutes, then the account is created and the patient is logged in. | | | |
+| AT-B02 | AUTH-01 / SEC-04 | Given a wrong OTP is entered 3 times, when the patient tries again, then registration is blocked for 15 minutes with a clear message. | | | |
+| AT-B03 | AUTH-02 | Given a registered patient, when the correct OTP is entered, then the patient reaches the dashboard. | | | |
+| AT-B04 | AUTH-02 / SEC-05 | Given the patient has been inactive for 30 minutes, when they click anything, then they must log in again. | | | |
+| AT-B05 | BKG-02 | Given a doctor has availability, when the patient opens the doctor's page, then free slots within the booking window are shown (Dhaka time); taken, blocked and past slots cannot be selected. | | | |
+| AT-B06 | BKG-03 | Given a free slot, when the patient confirms, then an appointment with status "Booked" and a reference number is created and shown. | | | |
+| AT-B07 | BKG-05 | Given an appointment more than 2 hours away, when the patient cancels and confirms, then the status becomes "Cancelled", the slot is free and a confirmation is given. | | | |
+| AT-B08 | BKG-05 | Given an appointment less than 2 hours away, when the patient tries to cancel, then the system blocks it and says to call reception. | | | |
+| AT-B09 | SCH-02 | Given Monday 17:00–21:00 with 15-minute slots, when the doctor saves, then 16 slots are offered for every Monday. | | | |
+| AT-B10 | SCH-03 | Given the doctor marks days as leave, when saved, then no slots are offered for those days, existing appointments become "Needs Rescheduling" and the affected patients are notified. | | | |
 
 | ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
 |---|---|---|---|---|---|
@@ -95,23 +109,25 @@ Commit tested: `aeb4343`
 | AT-D07 | NOT-01 | Given a patient books an appointment, when it is saved, then a message (SMS, email or in-app) with doctor, date, time and reference number is created within 1 minute. | 28 Nov 2026 | Pass | Booking saved a `Notification` record immediately (`"Your appointment is confirmed with Dr. ... on ... Reference CQ-..."`) in Dhaka time with 3-retry SMS/email fallback to in-app (`REL-04`). |
 | AT-D08 | NOT-03 | Given a doctor's leave affects an appointment, when the leave is saved, then the patient is notified within 1 minute with a link to the appointment. | 28 Nov 2026 | Pass | Saving doctor leave moved affected appointments to `Needs Rescheduling` and immediately created a leave notice containing doctor name, original slot, reference number, and `/booking/appointments/` link. |
 
-## E. Full end-to-end demo path (Munim)
+### E. Full end-to-end demo path (Munim)
 
 Run once on fresh seeded data, in this order. Record the result of each step.
 
 | Step | Action | Date | Result | Notes |
 |---|---|---|---|---|
-| E1 | Admin creates staff (receptionist, doctor) and a doctor profile | | | |
-| E2 | Doctor sets weekly hours | | | |
-| E3 | Patient registers with OTP and books a slot | | | |
-| E4 | Receptionist books a phone appointment and registers a walk-in | | | |
-| E5 | Receptionist checks in a patient and flags an emergency | | | |
-| E6 | Doctor calls next, saves visit notes and completes the visit | | | |
-| E7 | Patient views live queue position | | | |
-| E8 | Doctor sets leave; affected appointments become "Needs Rescheduling" | | | |
-| E9 | Cancel works more than 2 hours ahead and is blocked less than 2 hours ahead | | | |
-| E10 | Receptionist prints the daily schedule | | | |
-| E11 | All screens checked at 360px width | | | |
+| E1 | Admin creates staff (receptionist, doctor) and a doctor profile | 2026-11-28 | Pass | Admin `demo_admin`, receptionist `demo_reception`, doctor profile D1 created; staff accounts require a password change at first login. |
+| E2 | Doctor sets weekly hours | 2026-11-28 | Pass | Weekly rule 09:00–17:00 generated 16 bookable slots on 2026-12-01. |
+| E3 | Patient registers with OTP and books a slot | 2026-11-28 | Pass | OTP verified within 5 minutes; online booking confirmed with reference `CQ-677G2UY7` at 09:00. |
+| E4 | Receptionist books a phone appointment and registers a walk-in | 2026-11-28 | Pass | Phone booking `CQ-Y7EX55KT` created; walk-in added with token `D1-001`. |
+| E5 | Receptionist checks in a patient and flags an emergency | 2026-11-28 | Pass | Token `D1-002` checked in on time and flagged "Emergency: chest pain" with a reason. |
+| E6 | Doctor calls next, saves visit notes and completes the visit | 2026-11-28 | Pass | Emergency patient called first (BR-08); notes saved for complaint, findings, diagnosis and advice; visit marked Completed. |
+| E7 | Patient views live queue position | 2026-11-28 | Pass | Live-status endpoint returned "Waiting" with an estimate string and no other patient's details. |
+| E8 | Doctor sets leave; affected appointments become "Needs Rescheduling" | 2026-11-28 | Pass | 1 affected appointment moved to Needs Rescheduling. The notice is still sent by the older local `_send_leave_notice`, so the NOT-03 gap remains. See BUG-05. |
+| E9 | Cancel works more than 2 hours ahead and is blocked less than 2 hours ahead | 2026-11-28 | Pass | Booking 3 days ahead cancelled and the slot released; booking 60 minutes ahead refused (BR-04). |
+| E10 | Receptionist prints the daily schedule | 2026-11-28 | Pass | Print schedule returned 1 doctor sheet with 4 appointments for D1. |
+| E11 | All screens checked at 360px width | 2026-11-28 | Partial | Checked through `accounts/test_phone_layout.py` (viewport meta, 44px minimum touch targets, horizontally scrollable tables). Not yet checked in a real browser at 360px. |
+
+**Result of the demo path:** 10 steps passed and 1 partial (E11). Open bugs found along the way are listed under [Bugs found](#bugs-found).
 
 ## Bugs found
 
@@ -120,7 +136,9 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 | BUG-01 | Doctor live queue (`/queue/doctor/live/`) | **What happened:** After clicking **Call next**, the doctor's live queue had no **Complete consultation** or **Skip patient** buttons/endpoints, blocking consultation completion and the 2-skip "Reception to decide" flow (`AT-A10`).<br>**What should happen:** Active consultations must display working **Complete** and **Skip** buttons that update `QueueEntry.state` and redirect cleanly. | High | Ishmam (D) | PR #37 (`7d1c28f` / `4acb610`) | Yes (Pass — 2026-11-26 on `63dfc4f`) |
 | BUG-02 | Form validation rendering & `queueing` URL routing | **What happened:** Form validation error messages rendered inconsistently on invalid submissions and live-queue POST endpoints hit `NoReverseMatch` URL routing conflicts.<br>**What should happen:** Form validation errors display cleanly inline and `queueing:doctor_complete` / `queueing:doctor_skip` resolve without routing errors. | Medium | Ishmam (D) | PR #37 (`7d1c28f` / `4acb610`) | Yes (Pass — 2026-11-26 on `63dfc4f`) |
 | 3 | AT-C06 to AT-C08 | The doctor's live queue page had no Complete or Skip button. The rules exist in queueing/completion.py (PR #27) but no page called them, so the patient stayed In consultation and Call next was blocked (BR-11). | High | Ishmam, Arafat | Complete: PR [#40](https://github.com/Arafat77-alt/ClinicQ/pull/40) (27 Nov). Skip: not fixed. (#37 and #38 added both buttons on 26 Nov but are not in the current history of main.) | 28 Nov: Fail as observed by the tester; Skip still missing |
-| 4 | AT-C10 | The patient's My appointments page has no link to the live status page; the patient must type /queue/live/&lt;id&gt;/. | Medium | Ishmam | | |
+| 4 | AT-C10 | The patient's My appointments page has no link to the live status page; the patient must type /queue/live/&lt;id&gt;/. | Medium | Ishmam | | 
+| 5 | AT-D07 (NOT-01) | The booking code never calls `send_booking_confirmation` (`notifications/services.py`), so no confirmation or `Notification` record is created when a patient books. Its unit test passes only because it calls the function directly. SRS expects a message with doctor, date, time and reference number within 1 minute. | High | Arafat | Not fixed | Open. Found by code check on `main` at `0e1a597`; confirm in the running app. |
+| 6 | AT-D08 (NOT-03), E8 | Saving leave moves appointments to Needs Rescheduling, but `scheduling/leave.py` sends the notice through the older local `_send_leave_notice` (plain SMS). It does not use `notifications.services.send_leave_notice`, creates no `Notification` record and includes no link to the appointment. SRS expects a notification within 1 minute with a link. | Medium | Arafat | Not fixed | Open. Demo step E8 (28 Nov) showed the notice still goes through the older function. |
 
 *Severity: High = blocks a Must story or the demo; Medium = wrong result with a workaround; Low = cosmetic.*
 
@@ -129,7 +147,7 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 | Tester | Tests run | Passed | Failed | Bugs fixed and re-tested |
 |---|---|---|---|---|
 | Arafat (A) | 12 | 12 | 0 | 2 |
-| Munim (B) | | | | |
+| Munim (B) | 11 | 9 | 2 | 2 |
 | Fahim (C) | 10 | 6 | 3 | 0 (Bug 1 partly fixed; Skip still missing) |
 | Ishmam (D) | 8 | 8 | 0 | 0 |
 
