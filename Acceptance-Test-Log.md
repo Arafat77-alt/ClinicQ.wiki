@@ -49,20 +49,24 @@ Commit tested: `<COMMIT_HASH>`
 
 ## B. Munim tests Arafat's features
 
-Commit tested: 0e1a597
+## B. Munim tests Arafat's features
+
+Commit tested: `0e1a597`
+
+Evidence type: automated unit tests run on a fresh clone of `main`, plus the end-to-end demo path in section E (manual, in the running app).
 
 | ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
 |---|---|---|---|---|---|
-| AT-B01 | AUTH-01 | Given a valid Bangladeshi mobile number, when the correct OTP is entered within 5 minutes, then the account is created and the patient is logged in. | | | |
-| AT-B02 | AUTH-01 / SEC-04 | Given a wrong OTP is entered 3 times, when the patient tries again, then registration is blocked for 15 minutes with a clear message. | | | |
-| AT-B03 | AUTH-02 | Given a registered patient, when the correct OTP is entered, then the patient reaches the dashboard. | | | |
-| AT-B04 | AUTH-02 / SEC-05 | Given the patient has been inactive for 30 minutes, when they click anything, then they must log in again. | | | |
-| AT-B05 | BKG-02 | Given a doctor has availability, when the patient opens the doctor's page, then free slots within the booking window are shown (Dhaka time); taken, blocked and past slots cannot be selected. | | | |
-| AT-B06 | BKG-03 | Given a free slot, when the patient confirms, then an appointment with status "Booked" and a reference number is created and shown. | | | |
-| AT-B07 | BKG-05 | Given an appointment more than 2 hours away, when the patient cancels and confirms, then the status becomes "Cancelled", the slot is free and a confirmation is given. | | | |
-| AT-B08 | BKG-05 | Given an appointment less than 2 hours away, when the patient tries to cancel, then the system blocks it and says to call reception. | | | |
-| AT-B09 | SCH-02 | Given Monday 17:00–21:00 with 15-minute slots, when the doctor saves, then 16 slots are offered for every Monday. | | | |
-| AT-B10 | SCH-03 | Given the doctor marks days as leave, when saved, then no slots are offered for those days, existing appointments become "Needs Rescheduling" and the affected patients are notified. | | | |
+| AT-B01 | AUTH-01 | Given a valid Bangladeshi mobile number, when the correct OTP is entered within 5 minutes, then the account is created and the patient is logged in. | 2026-11-28 | Pass | `accounts/test_patient_auth.py::test_valid_otp_within_5_minutes_creates_patient_and_user`; OTP accepted at 4m59s, patient user created and linked to Patient. |
+| AT-B02 | AUTH-01 / SEC-04 | Given a wrong OTP is entered 3 times, when the patient tries again, then registration is blocked for 15 minutes with a clear message. | 2026-11-28 | Pass | `accounts/test_patient_auth.py::test_three_wrong_attempts_block_registration_for_15_minutes`; 3 wrong codes return a "15 minutes" message; new OTP blocked at +10m and allowed again at +16m. |
+| AT-B03 | AUTH-02 | Given a registered patient, when the correct OTP is entered, then the patient reaches the dashboard. | 2026-11-28 | Pass | `accounts/test_patient_auth.py::test_registered_patient_logs_in_with_valid_otp` and the end-to-end test; correct OTP redirects to `accounts:home` (patient dashboard/home). |
+| AT-B04 | AUTH-02 / SEC-05 | Given the patient has been inactive for 30 minutes, when they click anything, then they must log in again. | 2026-11-28 | Pass | `accounts/test_patient_auth.py::test_end_to_end_patient_login_and_30_minute_inactivity_logout`; active click before 30m succeeds, after 31m redirects to `accounts:patient_login`. |
+| AT-B05 | BKG-02 | Given a doctor has availability, when the patient opens the doctor's page, then free slots within the booking window are shown (Dhaka time); taken, blocked and past slots cannot be selected. | 2026-11-28 | Pass | `booking/test_availability.py`; covers free Mondays, taken slot, cancelled slot freed, past/<30-minute slots hidden, >14-day slots hidden, inactive doctor hidden. |
+| AT-B06 | BKG-03 | Given a free slot, when the patient confirms, then an appointment with status "Booked" and a reference number is created and shown. | 2026-11-28 | Pass | `booking/test_patient_booking.py::test_patient_books_slot_for_self_and_sees_reference_number`; appointment status `BOOKED` and reference number shown on the page. |
+| AT-B07 | BKG-05 | Given an appointment more than 2 hours away, when the patient cancels and confirms, then the status becomes "Cancelled", the slot is free and a confirmation is given. | 2026-11-28 | Pass | `booking/test_patient_booking.py::test_patient_cancels_appointment_more_than_2_hours_ahead_and_frees_slot`; cancelled 2.5h ahead, status `CANCELLED`, slot rebookable, success message with reference shown. |
+| AT-B08 | BKG-05 | Given an appointment less than 2 hours away, when the patient tries to cancel, then the system blocks it and says to call reception. | 2026-11-28 | Pass | `booking/test_patient_booking.py::test_patient_cannot_cancel_within_2_hours_of_appointment`; at 1h59m cancellation refused with "Please call clinic reception for help", status stays `BOOKED`. |
+| AT-B09 | SCH-02 | Given Monday 17:00–21:00 with 15-minute slots, when the doctor saves, then 16 slots are offered for every Monday. | 2026-11-28 | Pass | `scheduling/tests.py::test_monday_evening_gives_16_slots`; 17:00–21:00 with 15-minute slots gives 16 slots on each checked Monday in Dhaka time. |
+| AT-B10 | SCH-03 | Given the doctor marks days as leave, when saved, then no slots are offered for those days, existing appointments become "Needs Rescheduling" and the affected patients are notified. | 2026-11-28 | Pass | `scheduling/test_leave.py`; leave removes slots, moves booked appointments to `NEEDS_RESCHEDULING`, and asserts one SMS per affected patient. The SMS is sent by `scheduling/leave.py` through `send_sms`. The dedicated NOT-03 `send_leave_notice` service is not wired in; see bug 6. |
 
 
 ## C. Fahim tests Ishmam's features
@@ -135,7 +139,7 @@ Run once on fresh seeded data, in this order. Record the result of each step.
 | Tester | Tests run | Passed | Failed | Bugs fixed and re-tested |
 |---|---|---|---|---|
 | Arafat (A) | 12 | 12 | 0 | 2 |
-| Munim (B) | 11 | 9 | 2 | 2 |
+| Munim (B) | 10| 10 | 0 | 0 |
 | Fahim (C) | 10 | 6 | 3 | 0 (Bug 1 partly fixed; Skip still missing) |
 | Ishmam (D) | 8 | 8 | 0 | 0 |
 
