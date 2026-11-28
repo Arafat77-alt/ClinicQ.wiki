@@ -386,7 +386,7 @@ ClinicQ URLs. Error messages are written in plain words (USAB-06).
   2. The doctor appears in the patient search.
   3. The admin edits a profile.
 - **Exception flows:** Duplicate code → plain message; linked account without the doctor role → refused; delete a doctor with future appointments → the system offers **Deactivate** instead; a deactivated doctor disappears from search and booking.
-- **Status:** Doctors implemented (#20, templates in `dd7a094`). Clinic rules (SCH-04) and closed days (SCH-05) not built.
+- **Status:** Doctors implemented (#20, templates in `25998df`). Clinic rules (SCH-04) and closed days (SCH-05) not built.
 
 #### UC-22: View Reports and Audit Log
 - **Goal:** Oversee clinic activity and sensitive actions.
