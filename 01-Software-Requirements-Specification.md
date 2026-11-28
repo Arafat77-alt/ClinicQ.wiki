@@ -120,7 +120,7 @@ PR numbers, authors and merge dates are taken from the GitHub pull request list 
 | SYS-04 | Print today's schedule per doctor | 2 | [#23](https://github.com/Arafat77-alt/ClinicQ/pull/23) | `feature/SYS-04-print-schedule` | RahmanFahim | 22 Nov 2026 | `reports/tests.py` | AT-A01 to AT-A03 |
 
 **Coverage of Release 1:** 26 of 26 Must stories (109 points) have a merged pull request with automated
-tests. On 28 Nov 2026 the full suite on `main` (commit `aeb4343`) ran 347 tests, all passing. The *Acceptance test* column points to the rows of the [Acceptance Test Log](Acceptance-Test-Log),
+tests. On 28 Nov 2026 the full suite on `main` (commit `ebc64fa`) ran 349 tests, all passing. The *Acceptance test* column points to the rows of the [Acceptance Test Log](Acceptance-Test-Log),
 which records whether each confirmation criterion was demonstrated (Definition of Done, Appendix D).
 
 **Notes for reviewers**

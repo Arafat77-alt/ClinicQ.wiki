@@ -7,8 +7,6 @@
 
 ## What this page must contain
 
-- [ ] Format: "[Name] (GitHub: @username) contributed [X] merged pull requests (#list) and led [modules/features]. Beyond feature implementation, [Name] was responsible for [non-code deliverables]."
-- [ ] PR numbers must match the GitHub pull request list.
 
 ## Content
 
@@ -41,7 +39,7 @@
 
 ```text
 $ git shortlog -sn --no-merges
-    41  Arafat77-alt
+    42  Arafat77-alt
     15  Munim
     10  Ishmam2222
      4  Fahim
@@ -50,7 +48,7 @@ $ git log -n 5 --oneline
 ebc64fa (HEAD -> main, origin/main) Merge pull request #43 from Arafat77-alt/fix/wire-booking-and-leave-notifications
 0e1a597 Merge pull request #42 from Arafat77-alt/polish/password-toggle-and-sandbox-otp
 9e92560 UI: add global password visibility toggle and debug SMS OTP popup
-aeb4343 Merge pull request #41 from Arafat77-alt/fix/QUE-07-message-format
+ebc64fa Merge pull request #41 from Arafat77-alt/fix/QUE-07-message-format
 
 
 

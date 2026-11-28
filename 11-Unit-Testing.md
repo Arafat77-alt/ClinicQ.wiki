@@ -49,7 +49,7 @@ docker compose run --rm \
 <img width="335" height="323" alt="Screenshot 2026-11-26 194006" src="https://github.com/user-attachments/assets/a87d1173-3134-46c7-8044-234ef372550a" />
 <img width="341" height="323" alt="Screenshot 2026-11-26 193529" src="https://github.com/user-attachments/assets/79185585-52bf-492c-a2f2-18f43691d87e" />
 
-(images/unit-test-coverage.png)`
+(
 
 | Django App | Test Modules | Statements | Missed | Coverage | Primary Scope Verified |
 | :--- | :--- | ---: | ---: | ---: | :--- |

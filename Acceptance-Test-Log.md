@@ -77,14 +77,14 @@ Commit tested: `a86b694`
 | AT-C04 | SYS-02 | Given a phone screen 360px wide (Chrome DevTools), when a patient registers and books, then nothing needs sideways scrolling and every button is at least 44 × 44 px. | 27 Nov 2026 | Pass | Chrome DevTools, responsive width 360px; registration and booking pages: no sideways scrolling, buttons easy to tap. |
 | AT-C05 | SYS-02 | Given 360px width, when each page is opened (login, staff accounts, availability, find a doctor, free times, reception booking, today's queues, live status), then no page scrolls sideways. | 27 Nov 2026 | Pass | Login, Find a doctor, doctor's free times, My appointments and the live status page checked at 360px: no sideways scrolling. |
 | AT-C06 | QUE-08 | Given a patient is in consultation, when the doctor clicks **Complete**, then the status becomes "Completed" and the duration is recorded. | 27 Nov 2026 | Fail | After Call next, the doctor page showed only "Call next" and "Back to home"; no Complete button. Pressing Call next again: "A patient is already in consultation. Complete or skip that patient before calling the next one." See Bug 1. Re-test on 28 Nov: Fail as observed by the tester. |
-| AT-C07 | QUE-08 | Given a called patient does not respond, when the doctor clicks **Skip**, then the patient returns to waiting behind current waiters. | 27 Nov 2026 | Fail | No Skip button on the doctor page (also not present on main at commit aeb4343, 28 Nov). See Bug 1. |
+| AT-C07 | QUE-08 | Given a called patient does not respond, when the doctor clicks **Skip**, then the patient returns to waiting behind current waiters. | 27 Nov 2026 | Fail | No Skip button on the doctor page (also not present on main at commit ebc64fa, 28 Nov). See Bug 1. |
 | AT-C08 | QUE-08 / BR-10 | Given a patient was skipped twice, then the doctor can no longer skip them and the patient shows as "Reception to decide". | 27 Nov 2026 | Fail | Cannot be done from the app because Skip does not exist on the doctor page; the rule exists in queueing/completion.py (PR [#27](https://github.com/Arafat77-alt/ClinicQ/pull/27)) and passes its unit tests. See Bug 1. |
 | AT-C09 | QUE-04 | Given a checked-in patient is 3rd in line, when someone ahead is called, then their position changes to 2nd within 5 seconds and the estimate updates. | 27 Nov 2026 | Not testable | Call next was blocked by Bug 1, so nobody ahead could be called. The page states it auto-updates every 3 seconds. |
 | AT-C10 | QUE-04 / BR-12 | Given an estimate is shown, when the patient reads it, then it is a range (for example "about 20–30 min"), not an exact time. | 27 Nov 2026 | Pass | Live page shows token, queue position and "about … min" as a range. The patient's My appointments page has no link to this page (address typed by hand). See Bug 2. |
 
 ## D. Ishmam tests Munim's features
 
-Commit tested: `aeb4343`
+Commit tested: `ebc64fa`
 
 | ID | Story | Given / When / Then (SRS) | Date | Result | Notes |
 |---|---|---|---|---|---|

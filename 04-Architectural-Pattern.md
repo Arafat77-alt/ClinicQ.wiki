@@ -6,9 +6,6 @@
 
 ## What this page must contain
 
-- [ ] Explain ClinicQ's Django MVT (MVC) + Service Layer pattern.
-- [ ] Directory tree of the apps: accounts, scheduling, booking, queueing, consultation, notifications, reports.
-- [ ] Trace one complete real request: URL → View → Service function → Model → Template.
 
 
 ## Content
