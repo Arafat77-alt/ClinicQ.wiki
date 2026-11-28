@@ -1,6 +1,6 @@
 # 12. Individual Contributions
 
-**Owner:** Arafat(A) compiles; each member writes their own paragraph  
+**Owner:** Arafat(A) compiles
 **Status:** DONE
 
 
