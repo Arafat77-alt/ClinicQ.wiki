@@ -1,4 +1,4 @@
-# Acceptance Test Log
+﻿# Acceptance Test Log
 
 **Purpose:** evidence that each implemented user story meets its SRS confirmation criteria (Given / When /
 Then), checked by a team member who did **not** build it. Sections 11 (Unit Testing) and 12 (Individual

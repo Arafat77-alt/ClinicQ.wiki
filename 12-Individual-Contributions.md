@@ -1,4 +1,4 @@
-# 12. Individual Contributions
+﻿# 12. Individual Contributions
 
 **Owner:** Arafat(A) compiles
 **Status:** DONE
